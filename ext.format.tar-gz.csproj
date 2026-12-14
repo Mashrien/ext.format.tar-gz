@@ -1,10 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
-    <InformationalVersion>1.0.0</InformationalVersion>
+    <PluginVersionPrefix>1.1.0</PluginVersionPrefix>
+    <PluginCounterFile>$(MSBuildThisFileDirectory)BuildNumber.txt</PluginCounterFile>
+    <PluginBuildNumberReserved Condition="'$(PluginBuildNumber)' != ''">true</PluginBuildNumberReserved>
+    <PluginBuildNumber Condition="'$(PluginBuildNumber)' == ''">$([System.IO.File]::ReadAllText('$(PluginCounterFile)').Trim())</PluginBuildNumber>
+    <Version>$(PluginVersionPrefix).$(PluginBuildNumber)</Version>
+    <InformationalVersion>$(Version)</InformationalVersion>
+    <AssemblyVersion>$(Version)</AssemblyVersion>
+    <FileVersion>$(Version)</FileVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
@@ -22,4 +27,5 @@
     </ItemGroup>
   </Target>
   <Import Project="NativeExtension.targets" />
+  <Import Project="PluginBuild.targets" />
 </Project>

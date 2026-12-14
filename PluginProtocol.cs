@@ -18,6 +18,7 @@ internal enum PluginActions : uint {
 internal enum MagicFlags : byte {
     None          = 0,
     ExplicitRange = 1 << 0,
+    FromEnd = 1 << 1,
     }
 
 internal sealed record PluginFormatVersion(string Version, string MagicHex, PluginActions Actions,

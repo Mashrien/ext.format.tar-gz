@@ -119,3 +119,11 @@ Primary references:
 - [GNU TAR internals](https://www.gnu.org/software/tar/manual/html_node/Standard.html)
 - [RFC 1952: gzip](https://www.rfc-editor.org/rfc/rfc1952)
 - [.NET TAR checksum validation version boundary](https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/11/tar-checksum-validation)
+
+## Host compatibility and build numbering
+
+This revision targets MNXArchiver **3.1** and `mnx` **1.4** (host contract 3.1). `mnxi` does not load archive modules. Release 1.1.0 uses an automatically incremented fourth version component from `BuildNumber.txt`; the native descriptor reports that exact assembly version. A normal project build or publish reserves a new counter. Set `PluginBuildNumber` explicitly only when reproducing an already reserved release across platforms.
+
+## License
+
+GPL-3.0. See [LICENSE](LICENSE).

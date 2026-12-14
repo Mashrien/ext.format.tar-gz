@@ -1,3 +1,6 @@
 bin/
 obj/
 *.user
+
+BuildNumber.txt.lock
+BuildNumber.txt.*.pending

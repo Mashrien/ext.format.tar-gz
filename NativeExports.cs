@@ -6,7 +6,7 @@ namespace Mnx.TarGzip;
 
 internal static unsafe class NativeExports {
     private static readonly PluginFormat Format = new PluginFormat(
-        "tar-gzip", "TAR / gzip", "1.0.0", "3.0.0", "3.0.999",
+        "tar-gzip", "TAR / gzip", MnxPluginRelease.Version, "3.1.0", "3.1.999.65535",
         [".tar", ".tgz", ".gz"], [
             new PluginFormatVersion("1.0", "7573746172", TarOperations.AllActions,
                 MagicFlags.ExplicitRange, 257, 5),
